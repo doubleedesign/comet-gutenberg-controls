@@ -7,7 +7,7 @@ export const MOCK_PALETTE = [
 	{ name: 'Info', slug: 'info', color: 'var(--color-info)' },
 	{ name: 'Success', slug: 'success', color: 'var(--color-success)' },
 	{ name: 'Warning', slug: 'warning', color: 'var(--color-warning)' },
-	{ name: 'Error', slug: 'error', color: 'var(--color-error' },
+	{ name: 'Error', slug: 'error', color: 'var(--color-error)' },
 ];
 
 export const MOCK_GRADIENTS = [

@@ -16,7 +16,7 @@
 		justify-content: flex-start !important;
 		flex-direction: row !important;
 		align-items: flex-end !important;
-		flex-wrap: wrap;
+		flex-wrap: wrap !important;
 		gap: 0.5rem !important;
 
 		.components-circular-option-picker {
@@ -55,6 +55,7 @@
 
 			&__clear {
 				font-family: var(--font-family-system);
+				border: 0;
 			}
 
 			&__option-group {
@@ -85,7 +86,7 @@
 								background-image: var(--gradient-#{to-lower-case($color)}-#{to-lower-case($color2)}) !important;
 
 								&[aria-pressed="true"] + svg {
-									fill: gray; // TODO: Figure out a better way to handle checkmarks on top of contrasting gradients
+									stroke: gray; // TODO: Figure out a better way to handle checkmarks on top of contrasting gradients
 								}
 							}
 
@@ -97,7 +98,7 @@
 
 					&[aria-label="#{$color}"][aria-pressed="true"] {
 						+ svg {
-							fill: contrast-color(var(--color-#{to-lower-case($color)})) !important;
+							stroke: contrast-color(var(--color-#{to-lower-case($color)})) !important;
 							text-shadow: 0 0 1px black;
 						}
 					}

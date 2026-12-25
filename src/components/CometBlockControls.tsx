@@ -1,4 +1,4 @@
-import { InspectorAdvancedControls, InspectorControls, type ComponentType } from '@wordpress/block-editor';
+import { InspectorAdvancedControls, InspectorControls } from '@wordpress/block-editor';
 import { LayoutControls } from './LayoutControls/LayoutControls';
 import { ColorControls } from './ColorControls/ColorControls';
 import { HtmlTag } from './HtmlTag/HtmlTag';
@@ -6,6 +6,7 @@ import { EditorControlProps } from './types';
 import { GalleryControls } from './GalleryControls/GalleryControls';
 import { BannerControls } from './BannerControls/BannerControls';
 import { ColumnLayoutControls } from './ColumnLayoutControls/ColumnLayoutControls';
+import { ComponentType } from '@wordpress/element';
 
 export type CometBlockControlsProps = EditorControlProps & {
 	BlockEdit: ComponentType<any>;
