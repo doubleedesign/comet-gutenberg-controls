@@ -101,7 +101,6 @@ PopupMenu.Trigger = function Trigger({ ariaLabel, children }: { ariaLabel?: stri
 			aria-expanded={renderProps.isOpen}
 			ref={renderProps.ref}
 			aria-label={ariaLabel}
-			__next40pxDefaultSize
 		>
 			{children}
 		</Button>

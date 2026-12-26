@@ -70,7 +70,6 @@ export function ColumnLayoutControls(props: ColumnLayoutControlsProps) {
 								/>
 							</>}
 						aria-label="Maximum number of columns"
-						__next40pxDefaultSize
 						isBlock
 						value={attributes?.qty ?? columnCount ?? 2}
 						onChange={handleQtyChange}
@@ -105,7 +104,6 @@ export function ColumnLayoutControls(props: ColumnLayoutControlsProps) {
 					<div className="comet-column-layout-controls__layout">
 						<ToggleGroupControl
 							className="comet-toggle-group"
-							__next40pxDefaultSize
 							isBlock
 							onChange={handleLayoutChange}
 							value={attributes.columnLayout ?? 'even'}

@@ -16,7 +16,6 @@ export const LayoutOrientation = ({ attributes, setAttributes }) => {
 	return (
 		<ToggleGroupControl
 			className="comet-toggle-group"
-			__next40pxDefaultSize
 			isBlock
 			label="Orientation"
 			onChange={(value) => setAttributes({ orientation: value })}

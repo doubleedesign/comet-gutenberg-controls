@@ -15,7 +15,6 @@ export const MaxPerRow = ({ name, attributes, setAttributes }) => {
 
 	return (
 		<NumberControl
-			__next40pxDefaultSize
 			label={
 				<>
 					Max per row

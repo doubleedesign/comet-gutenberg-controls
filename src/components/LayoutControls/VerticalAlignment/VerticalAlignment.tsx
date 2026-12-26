@@ -17,7 +17,6 @@ export const VerticalAlignment = ({ attributes, setAttributes }) => {
 	return (
 		<ToggleGroupControl
 			className="comet-toggle-group"
-			__next40pxDefaultSize
 			isBlock
 			label="Vertical alignment"
 			onChange={(value) => setAttributes({ vAlign: value })}

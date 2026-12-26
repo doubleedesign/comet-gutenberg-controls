@@ -13,7 +13,6 @@ export const ItemCount = ({ attributes, setAttributes }) => {
 
 	return (
 		<NumberControl
-			__next40pxDefaultSize
 			label={
 				<>
 					Item count

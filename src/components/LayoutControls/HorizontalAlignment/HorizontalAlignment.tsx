@@ -17,7 +17,6 @@ export const HorizontalAlignment = ({ attributes, setAttributes }) => {
 	return (
 		<ToggleGroupControl
 			className="comet-toggle-group"
-			__next40pxDefaultSize
 			isBlock
 			// @ts-expect-error TS2322: Type Element is not assignable to type string
 			label={

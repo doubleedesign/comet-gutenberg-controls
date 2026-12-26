@@ -1,12 +1,9 @@
 import { FieldTooltip } from '../FieldTooltip/FieldTooltip';
-import {
-	__experimentalToggleGroupControl,
-	__experimentalToggleGroupControlOption,
-	PanelBody,
-	ToggleControl
-} from '@wordpress/components';
+import { PanelBody, ToggleControl } from '@wordpress/components';
 import { useState } from '@wordpress/element';
 import { EditorControlProps } from '../types';
+import { ToggleGroup } from '../ToggleGroup/ToggleGroup';
+import { ToggleGroupOption } from '../ToggleGroup/ToggleGroupOption/ToggleGroupOption';
 
 export type GalleryControlsProps = EditorControlProps & {
 	attributes: {
@@ -23,14 +20,11 @@ export const GalleryControls = ({ name, attributes, setAttributes }) => {
 	}
 	const [clickBehaviour, setClickBehaviour] = useState<string>('none');
 
-	const ToggleGroupControl = __experimentalToggleGroupControl;
-	const ToggleGroupControlOption = __experimentalToggleGroupControlOption;
 
 	return (
 		<PanelBody title="Gallery options" initialOpen={true}>
-			<ToggleGroupControl
+			<ToggleGroup
 				className="comet-toggle-group"
-				__next40pxDefaultSize
 				isBlock
 				label="Click behaviour"
 				onChange={(value) => {
@@ -49,23 +43,23 @@ export const GalleryControls = ({ name, attributes, setAttributes }) => {
 				}}
 				value={clickBehaviour}
 			>
-				<ToggleGroupControlOption
+				<ToggleGroupOption
 					label="None"
 					value="none"
 				/>
-				<ToggleGroupControlOption
+				<ToggleGroupOption
 					label="Lightbox"
 					value="lightbox"
 					showTooltip
 					aria-label={'When a visitor clicks on an image, open a larger version in an overlay'}
 				/>
-				<ToggleGroupControlOption
+				<ToggleGroupOption
 					label="Links"
 					value="links"
 					showTooltip
 					aria-label={'When a visitor clicks on an image that has an external URL set, open that URL in a new tab'}
 				/>
-			</ToggleGroupControl>
+			</ToggleGroup>
 			<ToggleControl
 				checked={attributes.captions}
 				label="Show image captions if available"

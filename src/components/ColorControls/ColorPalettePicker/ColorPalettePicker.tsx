@@ -140,6 +140,7 @@ function ColorPalettePickerInner({ colors = [], gradients = [], value, onChange,
 			headingLevel="3"
 			colors={statusColors.length > 0 ? multiPalette : combinedBrandPalette}
 			disableCustomColors
+			enableAlpha={false}
 			value={transformColorKeyToValue(value)}
 			onChange={(newValue, index, slug) => {
 				if(slug) {

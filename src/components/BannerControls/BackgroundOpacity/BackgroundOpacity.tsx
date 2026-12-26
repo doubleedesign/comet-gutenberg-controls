@@ -20,7 +20,6 @@ export const BackgroundOpacity = ({ name, attributes, setAttributes }: Backgroun
 
 	return (
 		<RangeControl
-			__next40pxDefaultSize
 			initialPosition={attributes.backgroundOpacity ?? defaultValue}
 			onChange={(value) => setAttributes({ backgroundOpacity: value })}
 			label="Background opacity"

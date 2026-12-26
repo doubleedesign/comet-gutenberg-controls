@@ -21,7 +21,6 @@ export const LayoutOrder = ({ attributes, setAttributes }) => {
 	return (
 		<ToggleGroupControl
 			className="comet-toggle-group"
-			__next40pxDefaultSize
 			isBlock
 			label="Order"
 			onChange={(value) => setAttributes({ order: value })}

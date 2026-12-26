@@ -20,7 +20,6 @@ export const ContentMaxWidth = ({ name, attributes, setAttributes }) => {
 				<FieldTooltip
 					tooltip={'The preferred width of the inner content relative to the container on viewports large enough to accommodate it; may be wider on smaller viewports'}/>
 			</>}
-			__next40pxDefaultSize
 			initialPosition={attributes.contentMaxWidth}
 			onChange={(value) => setAttributes({ contentMaxWidth: value })}
 			max={100}

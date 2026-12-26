@@ -21,7 +21,6 @@ export const GroupLayout = ({ attributes, setAttributes }: GroupLayoutProps) => 
 	return (
 		<ToggleGroupControl
 			className="comet-toggle-group"
-			__next40pxDefaultSize
 			isBlock
 			label="Group layout"
 			help="Note: Items may stack on small viewports regardless of the layout selection."

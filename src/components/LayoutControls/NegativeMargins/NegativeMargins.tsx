@@ -16,7 +16,6 @@ export const NegativeMargins = ({ name, attributes, setAttributes }) => {
 			<PanelRow>
 				<UnitControl
 					label="Top"
-					__next40pxDefaultSize
 					max={0}
 					value={attributes.negativeTopMargin}
 					onChange={(value) => setAttributes({ negativeTopMargin: value })}
@@ -24,7 +23,6 @@ export const NegativeMargins = ({ name, attributes, setAttributes }) => {
 				/>
 				<UnitControl
 					label="Bottom"
-					__next40pxDefaultSize
 					max={0}
 					value={attributes.negativeBottomMargin}
 					onChange={(value) => {
