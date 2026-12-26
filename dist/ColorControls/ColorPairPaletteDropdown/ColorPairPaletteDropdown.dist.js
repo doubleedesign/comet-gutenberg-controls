@@ -1,7 +1,7 @@
 import { ColourTypeLabel } from '../constants.dist.js';
-import { useColourContext } from '../../controllers/ColourContextProvider.dist.js';
+import { useColourContext } from '../../src/controllers/ColourContextProvider.dist.js';
 import { ColorPalettePicker } from '../ColorPalettePicker/ColorPalettePicker.dist.js';
-import { transformColorPairsToPalette } from '../../utils.dist.js';
+import { transformColorPairsToPalette } from '../../src/utils.dist.js';
 import { PopupMenu } from '../../PopupMenu/PopupMenu.dist.js';
 
 const { useMemo, useState, useEffect, useCallback } = wp.element;const { ColorIndicator } = wp.components;function ContextualColorPairDropdown({ blockName, ...props }) {

@@ -8,6 +8,15 @@ function transformColorValueToKey(value) {
     if (value.startsWith('var(--gradient-')) {
         return value.replace('var(--gradient-', '').replace(')', '');
     }
+    if (value.startsWith('linear-gradient')) {
+        const regex = /var\(--color-([a-zA-Z0-9]+)\)/g;
+        const matches = [...value.matchAll(regex)]?.map((match) => match[1]);
+        const uniqueMatches = [...new Set(matches)];
+        if (uniqueMatches.length == 2) {
+            return `${uniqueMatches[0]}-${uniqueMatches[1]}`;
+        }
+    }
+    console.log('unmatched value', value);
     return value;
 }
 function transformColorKeyToValue(key) {
@@ -43,6 +52,9 @@ function transformColorPairsToPalette(pairs) {
         gradient: `linear-gradient(135deg, var(--color-${pair.foreground}) 0%, var(--color-${pair.foreground}) 50%, var(--color-${pair.background}) 50%, var(--color-${pair.background}) 100%)`,
     }));
 }
+function difference(array1, array2) {
+    return array1.filter(item => !array2.some(otherItem => otherItem.slug === item.slug));
+}
 
-export { transformColorKeyToValue, transformColorPairsToPalette, transformColorValueToKey, transformValueKeyToPair };
+export { difference, transformColorKeyToValue, transformColorPairsToPalette, transformColorValueToKey, transformValueKeyToPair };
 //# sourceMappingURL=utils.dist.js.map

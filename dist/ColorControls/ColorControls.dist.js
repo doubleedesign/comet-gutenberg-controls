@@ -1,9 +1,9 @@
 import { ContextualColorPaletteDropdown } from './ColorPaletteDropdown/ColorPaletteDropdown.dist.js';
 import { ContextualColorPairDropdown } from './ColorPairPaletteDropdown/ColorPairPaletteDropdown.dist.js';
-import { useValidatedPalette } from '../hooks/use-validated-palette.dist.js';
+import { useValidatedPalette } from '../src/hooks/use-validated-palette.dist.js';
 import { ColorComboPreview } from './ColorComboPreview/ColorComboPreview.dist.js';
 import { ColourTypeLabel } from './constants.dist.js';
-import { ColourContextProvider } from '../controllers/ColourContextProvider.dist.js';
+import { ColourContextProvider } from '../src/controllers/ColourContextProvider.dist.js';
 
 /* global wp */
 const { useMemo } = wp.element;const { PanelBody } = wp.components;const ColorControls = (props) => {

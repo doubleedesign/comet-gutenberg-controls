@@ -1,5 +1,5 @@
 import { ColorPalettePicker } from '../ColorPalettePicker/ColorPalettePicker.dist.js';
-import { useSingleColourContext } from '../../controllers/ColourContextProvider.dist.js';
+import { useSingleColourContext } from '../../src/controllers/ColourContextProvider.dist.js';
 import { PopupMenu } from '../../PopupMenu/PopupMenu.dist.js';
 
 const { ColorIndicator } = wp.components;const { useEffect, useMemo } = wp.element;function ContextualColorPaletteDropdown({ colorContextKey, ...props }) {

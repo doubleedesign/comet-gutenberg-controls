@@ -2,8 +2,7 @@ import typescript from '@rollup/plugin-typescript';
 import resolve from '@rollup/plugin-node-resolve';
 import { createFilter } from '@rollup/pluginutils';
 import { glob } from 'glob';
-import * as fs from "node:fs";
-import * as path from "node:path";
+import commonjs from '@rollup/plugin-commonjs';
 
 export default [
     {
@@ -34,24 +33,29 @@ export default [
         },
         plugins: [
             wordpressGlobals(),
-            resolve({ extensions: ['.ts', '.tsx'], browser: true }),
+			resolve({ extensions: ['.ts', '.tsx', '.mjs', '.js'], browser: true }),
+			commonjs(),
             typescript({
                 tsconfig: './tsconfig.app.json',
             }),
         ],
         external: [
-            /^@wordpress\/.+$/,
+			/^@wordpress\/(?!(ui|icons)(\/|$)).+$/,
             'react',
             'react-dom',
             'react/jsx-runtime',
             /src\/mocks\/.+/,
         ],
+		onwarn(warning, warn) {
+			if (warning.code === 'MODULE_LEVEL_DIRECTIVE' && warning.message.includes('use client')) return;
+			warn(warning);
+		},
     },
 ];
 
 
 // Custom plugin to transform WordPress imports to globals
-// Note: This does not work with @wordpress/icons
+// Note: This does not work with @wordpress/icons or @wordpress/ui
 function wordpressGlobals(options = {}) {
 	const filter = createFilter(options.include || ['**/*.ts', '**/*.tsx'], options.exclude || 'node_modules/**');
 	const wpPackages = {
