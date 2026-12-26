@@ -1,14 +1,14 @@
 import { FieldTooltip } from '../FieldTooltip/FieldTooltip.dist.js';
+import { ToggleGroup } from '../ToggleGroup/ToggleGroup.dist.js';
 
-const { __experimentalToggleGroupControl, __experimentalToggleGroupControlOption, PanelBody, ToggleControl } = wp.components;const { useState } = wp.element;const GalleryControls = ({ name, attributes, setAttributes }) => {
+const { __experimentalToggleGroupControlOption, PanelBody, ToggleControl } = wp.components;const { useState } = wp.element;const GalleryControls = ({ name, attributes, setAttributes }) => {
     if (name !== 'comet/gallery') {
         return null;
     }
     const [clickBehaviour, setClickBehaviour] = useState('none');
-    const ToggleGroupControl = __experimentalToggleGroupControl;
     const ToggleGroupControlOption = __experimentalToggleGroupControlOption;
     return (wp.element.createElement(PanelBody, { title: "Gallery options", initialOpen: true },
-        wp.element.createElement(ToggleGroupControl, { className: "comet-toggle-group", __next40pxDefaultSize: true, isBlock: true, label: "Click behaviour", onChange: (value) => {
+        wp.element.createElement(ToggleGroup, { className: "comet-toggle-group", __next40pxDefaultSize: true, isBlock: true, label: "Click behaviour", onChange: (value) => {
                 setClickBehaviour(value ?? 'none');
                 switch (value) {
                     case 'lightbox':

@@ -1,0 +1,45 @@
+@layer comet-gutenberg-controls {
+	.components-toggle-group-control {
+		transition: border 0.2s ease-in-out;
+		border: 1px solid var(--wp-components-color-gray-600) !important;
+		border-radius: var(--input-border-radius) !important;
+		padding: 3px !important;
+
+		&:before {
+			background: var(--wp-components-color-gray-900) !important;
+			height: 34px !important;
+			top: 2px !important;
+			bottom: 2px !important;
+			border: 0 !important;
+			border-radius: var(--input-border-radius) !important;
+		}
+
+		&:hover, &:focus-within {
+			border-color: var(--wp-components-color-gray-700);
+		}
+
+		&-option-base {
+			transition: all 0.2s linear !important;
+			background: white;
+
+			svg {
+				width: 1.5rem;
+				height: auto;
+			}
+
+			&[aria-checked="true"] {
+				color: white !important;
+
+				svg {
+					fill: white;
+				}
+			}
+
+			&:not([aria-checked="true"]) {
+				&:hover, &:focus {
+					background: var(--wp-components-color-gray-200) !important;
+				}
+			}
+		}
+	}
+	}

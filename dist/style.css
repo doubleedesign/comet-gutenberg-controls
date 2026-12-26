@@ -1226,6 +1226,40 @@
 /**
  * Colors
  */
+@layer comet-gutenberg-controls {
+  .components-toggle-group-control {
+    transition: border 0.2s ease-in-out;
+    border: 1px solid var(--wp-components-color-gray-600, #949494) !important;
+    padding: 3px !important;
+  }
+  .components-toggle-group-control:before {
+    background: var(--wp-components-color-gray-900, #1e1e1e) !important;
+    height: 34px !important;
+    top: 2px !important;
+    bottom: 2px !important;
+    border: 0 !important;
+  }
+  .components-toggle-group-control:hover, .components-toggle-group-control:focus-within {
+    border-color: var(--wp-components-color-gray-700, #757575);
+  }
+  .components-toggle-group-control-option-base {
+    transition: all 0.2s linear !important;
+    background: white;
+  }
+  .components-toggle-group-control-option-base svg {
+    width: 1.5rem;
+    height: auto;
+  }
+  .components-toggle-group-control-option-base[aria-checked=true] {
+    color: white !important;
+  }
+  .components-toggle-group-control-option-base[aria-checked=true] svg {
+    fill: white;
+  }
+  .components-toggle-group-control-option-base:not([aria-checked=true]):hover, .components-toggle-group-control-option-base:not([aria-checked=true]):focus {
+    background: var(--wp-components-color-gray-200, #e0e0e0) !important;
+  }
+}
 @layer doublee-common, comet-gutenberg-controls;
 @layer comet-gutenberg-controls {
   :root {
@@ -1325,38 +1359,6 @@
   }
   .components-toggle-control__label {
     font-size: var(--input-font-size) !important;
-  }
-  .components-toggle-group-control {
-    transition: border 0.2s ease-in-out;
-    border: 1px solid var(--wp-components-color-gray-600, #949494) !important;
-    padding: 3px !important;
-  }
-  .components-toggle-group-control:before {
-    background: var(--wp-components-color-gray-900, #1e1e1e) !important;
-    height: 34px !important;
-    top: 2px !important;
-    bottom: 2px !important;
-    border: 0 !important;
-  }
-  .components-toggle-group-control:hover, .components-toggle-group-control:focus-within {
-    border-color: var(--wp-components-color-gray-700, #757575);
-  }
-  .components-toggle-group-control-option-base {
-    transition: all 0.2s linear !important;
-    background: white;
-  }
-  .components-toggle-group-control-option-base svg {
-    width: 1.5rem;
-    height: auto;
-  }
-  .components-toggle-group-control-option-base[aria-checked=true] {
-    color: white !important;
-  }
-  .components-toggle-group-control-option-base[aria-checked=true] svg {
-    fill: white;
-  }
-  .components-toggle-group-control-option-base:not([aria-checked=true]):hover, .components-toggle-group-control-option-base:not([aria-checked=true]):focus {
-    background: var(--wp-components-color-gray-200, #e0e0e0) !important;
   }
   .components-input-base {
     gap: 0 !important;

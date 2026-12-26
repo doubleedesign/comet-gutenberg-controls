@@ -1,11 +1,12 @@
 import { EditorControlProps } from '../types';
-import { PanelBody } from '@wordpress/components';
+import { PanelBody, ToggleControl } from '@wordpress/components';
 import { ContainerSize } from '../LayoutControls/ContainerSize/ContainerSize';
 import { __experimentalToggleGroupControl, __experimentalToggleGroupControlOption } from '@wordpress/components';
 import { HorizontalAlignment } from '../LayoutControls/HorizontalAlignment/HorizontalAlignment';
 import { VerticalAlignment } from '../LayoutControls/VerticalAlignment/VerticalAlignment';
 import { useCallback, useEffect, useMemo } from '@wordpress/element';
 import { FieldTooltip } from '../FieldTooltip/FieldTooltip';
+import { ToggleGroup } from '../ToggleGroup/ToggleGroup';
 
 export type ColumnLayout = 'even' | 'expand-first' | 'expand-last';
 
@@ -59,9 +60,7 @@ export function ColumnLayoutControls(props: ColumnLayoutControlsProps) {
 			<ContainerSize {...props} />
 			<div className="comet-column-layout-controls">
 				<div className="comet-column-layout-controls__qty">
-					<ToggleGroupControl
-						className="comet-toggle-group"
-						// @ts-expect-error TS2322: Type Element is not assignable to type string
+					<ToggleGroup
 						label={
 							<>
 								Number of columns
@@ -70,44 +69,36 @@ export function ColumnLayoutControls(props: ColumnLayoutControlsProps) {
 								/>
 							</>}
 						aria-label="Maximum number of columns"
-						isBlock
 						value={attributes?.qty ?? columnCount ?? 2}
 						onChange={handleQtyChange}
-					>
-						<ToggleGroupControlOption
-							value={2}
-							showTooltip
-							aria-label="Split in half (2 columns)"
-							//@ts-expect-error TS2322: Type Element is not assignable to type string
-							label={getIconForEvenLayout(2)}
-							disabled={columnCount > 2}
-						/>
-						<ToggleGroupControlOption
-							value={3}
-							showTooltip
-							aria-label="Split into thirds (3 columns)"
-							//@ts-expect-error TS2322: Type Element is not assignable to type string
-							label={getIconForEvenLayout(3)}
-							disabled={columnCount > 3}
-						/>
-						<ToggleGroupControlOption
-							value={4}
-							showTooltip
-							aria-label="Split into quarters (4 columns)"
-							//@ts-expect-error TS2322: Type Element is not assignable to type string
-							label={getIconForEvenLayout(4)}
-							disabled={columnCount > 4}
-						/>
-					</ToggleGroupControl>
+						options={[
+							{
+								value: 2,
+								ariaLabel: 'Split in half (2 columns)',
+								label: getIconForEvenLayout(2),
+								disabled: columnCount > 2
+							},
+							{
+								value: 3,
+								showTooltip: true,
+								ariaLabel: 'Split into thirds (3 columns)',
+								label:getIconForEvenLayout(3),
+								disabled:columnCount > 3
+							},
+							{
+								value:4,
+								ariaLabel:'Split into quarters (4 columns)',
+								label:getIconForEvenLayout(4),
+								disabled:columnCount > 4
+							}
+						]}
+					/>
 				</div>
 				{showLayoutOptions && (
 					<div className="comet-column-layout-controls__layout">
-						<ToggleGroupControl
-							className="comet-toggle-group"
-							isBlock
+						<ToggleGroup
 							onChange={handleLayoutChange}
 							value={attributes.columnLayout ?? 'even'}
-							// @ts-expect-error TS2322: Type Element is not assignable to type string
 							label={
 								<>
 									Layout
@@ -118,35 +109,29 @@ export function ColumnLayoutControls(props: ColumnLayoutControlsProps) {
 							}
 							aria-label="Column layout"
 							help="Note: Blocks will stack on small viewports regardless of the layout selection."
-						>
-							<ToggleGroupControlOption
-								value="expand-last"
-								showTooltip
-								aria-label="Expand last column"
-								// @ts-expect-error TS2322: Type Element is not assignable to type string
-								label={<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-layout-sidebar" viewBox="0 0 16 16">
-									<path d="M0 3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm5-1v12h9a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1zM4 2H2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2z"/></svg>}
-							/>
-							<ToggleGroupControlOption
-								value="even"
-								showTooltip
-								aria-label="Even columns"
-								//@ts-expect-error TS2322: Type Element is not assignable to type string
-								label={getIconForEvenLayout(attributes.qty)}
-							/>
-							<ToggleGroupControlOption
-								value="expand-first"
-								showTooltip
-								aria-label="Expand first column"
-								//@ts-expect-error TS2322: Type Element is not assignable to type string
-								label={<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-									fill="currentColor" className="bi bi-layout-sidebar-reverse"
-									viewBox="0 0 16 16">
-									<path
-										d="M16 3a2 2 0 0 0-2-2H2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2zm-5-1v12H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm1 0h2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-2z"/>
-								</svg>}
-							/>
-						</ToggleGroupControl>
+							options={[
+								{
+									value: 'expand-last',
+									ariaLabel: 'Expand last column',
+									label: <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-layout-sidebar" viewBox="0 0 16 16"><path d="M0 3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm5-1v12h9a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1zM4 2H2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2z"/></svg>
+								},
+								{
+									value: 'even',
+									ariaLabel: 'Even columns',
+									label: getIconForEvenLayout(attributes.qty)
+								},
+								{
+									value: 'expand-first',
+									ariaLabel: 'Expand first column',
+									label: <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+										fill="currentColor" className="bi bi-layout-sidebar-reverse"
+										viewBox="0 0 16 16">
+										<path
+											d="M16 3a2 2 0 0 0-2-2H2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2zm-5-1v12H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm1 0h2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-2z"/>
+									</svg>
+								}
+							]}
+						/>
 					</div>
 				)}
 			</div>
