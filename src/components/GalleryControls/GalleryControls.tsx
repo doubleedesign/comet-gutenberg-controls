@@ -1,8 +1,8 @@
-import { FieldTooltip } from '../FieldTooltip/FieldTooltip';
-import { PanelBody, ToggleControl } from '@wordpress/components';
+import { PanelBody } from '@wordpress/components';
 import { useState } from '@wordpress/element';
 import { EditorControlProps } from '../types';
 import { ToggleGroup } from '../ToggleGroup/ToggleGroup';
+import { ToggleSwitch } from '../ToggleSwitch/ToggleSwitch';
 
 export type GalleryControlsProps = EditorControlProps & {
 	attributes: {
@@ -37,8 +37,23 @@ export const GalleryControls = ({ name, attributes, setAttributes }) => {
 		}
 	];
 
+	console.log(attributes);
+
 	return (
 		<PanelBody title="Gallery options" initialOpen={true}>
+			<ToggleSwitch
+				key="captions"
+				checked={attributes.captions}
+				label="Show image captions if available"
+				onChange={(value) => setAttributes({ captions: value })}
+			/>
+			<ToggleSwitch
+				key="imageCrop"
+				checked={attributes.imageCrop}
+				label="Crop images"
+				tooltip="'If enabled, images will scale and be centered in the available space; if disabled they will be cropped to fill the space. This setting does not affect the image when open in the lightbox."
+				onChange={(value) => setAttributes({ imageCrop: value })}
+			/>
 			<ToggleGroup
 				label="Click behaviour"
 				onChange={(value) => {
@@ -57,23 +72,6 @@ export const GalleryControls = ({ name, attributes, setAttributes }) => {
 				}}
 				value={clickBehaviour}
 				options={options}
-			/>
-			<ToggleControl
-				checked={attributes.captions}
-				label="Show image captions if available"
-				onChange={(value) => setAttributes({ captions: value })}
-			/>
-			<ToggleControl
-				checked={attributes.imageCrop}
-				label={
-					<>
-						<span>Crop images</span>
-						<FieldTooltip
-							tooltip={'If enabled, images will scale and be centered in the available space; if disabled they will be cropped to fill the space. This setting does not affect the image when open in the lightbox.'}
-						/>
-					</>
-				}
-				onChange={(value) => setAttributes({ imageCrop: value })}
 			/>
 		</PanelBody>
 	);
