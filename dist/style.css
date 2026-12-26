@@ -1389,6 +1389,9 @@
   .components-base-control {
     margin-block: 0.75rem;
   }
+  .components-panel__body-title + .components-base-control {
+    margin-block-start: 0;
+  }
   .components-base-control__field {
     margin-block: 0;
   }

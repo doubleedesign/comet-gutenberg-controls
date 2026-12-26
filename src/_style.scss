@@ -114,6 +114,10 @@
 	.components-base-control {
 		margin-block: 0.75rem;
 
+		.components-panel__body-title + & {
+			margin-block-start: 0;
+		}
+
 		&__field {
 			margin-block: 0;
 		}
