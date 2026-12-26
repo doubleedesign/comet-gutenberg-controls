@@ -25,7 +25,7 @@ export const BackgroundOpacity = ({ name, attributes, setAttributes }: Backgroun
 			label="Background opacity"
 			max={100}
 			min={0}
-			allowReset={true}
+			allowReset={false}
 			resetFallbackValue={defaultValue}
 		/>
 	);
