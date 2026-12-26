@@ -6,6 +6,7 @@
 @use "./components/ColorControls/ColorPalettePicker/_color-palette-picker.scss";
 @use "./components/ColumnLayoutControls/_column-layout-controls.scss";
 @use "./components/FieldTooltip/_field-tooltip.scss";
+@use "./components/ToggleSwitch/_toggle-switch.scss";
 @use "./components/ToggleGroup/_toggle-group.scss";
 @use '../node_modules/@wordpress/base-styles/colors' as wp;
 
@@ -28,6 +29,9 @@
 		--wp-components-color-gray-300: #{wp.$gray-300};
 		--wp-components-color-gray-200: #{wp.$gray-200};
 		--wp-components-color-gray-100: #{wp.$gray-100};
+		--wp-components-color-success: #{wp.$alert-green};
+		--wp-components-color-warning: #{wp.$alert-yellow};
+		--wp-components-color-danger: #{wp.$alert-red};
 		--wp-components-color-background: white;
 	}
 
@@ -88,8 +92,7 @@
 
 	.components-base-control,
 	.components-select-control,
-	.components-input-control,
-	.components-toggle-control {
+	.components-input-control {
 		&__label {
 			margin-block: 0 !important;
 			display: flex !important;
@@ -119,12 +122,6 @@
 			line-height: 1.3;
 			margin-block-start: 2px !important;
 			margin-block-end: 0;
-		}
-	}
-
-	.components-toggle-control {
-		&__label {
-			font-size: var(--input-font-size) !important;
 		}
 	}
 
