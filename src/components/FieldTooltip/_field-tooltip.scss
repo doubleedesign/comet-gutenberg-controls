@@ -1,8 +1,46 @@
 .comet-field-tooltip {
-	display: contents;
+	position: relative;
+	z-index: 200;
+
+	button {
+		appearance: none;
+		border: 0;
+		background: transparent;
+		cursor: help;
+		display: flex;
+		align-items: center;
+	}
 
 	svg {
 		width: 1.25rem;
 		height: auto;
+	}
+
+	[role="tooltip"] {
+		background: var(--wp-components-color-gray-800, #1e1e1e);
+		color: white;
+		width: max-content;
+		max-width: 200px;
+		text-transform: none;
+		font-weight: var(--font-weight-normal, 400);
+		border-radius: var(--input-border-radius);
+
+		[class$="__arrow"] {
+			svg {
+				path {
+					fill: var(--wp-components-color-gray-800, #1e1e1e);
+				}
+			}
+		}
+
+		[class$="__surface"] {
+			border: 0;
+			background: transparent;
+			color: inherit;
+
+			p {
+				line-height: 1.25 !important;
+			}
+		}
 	}
 }

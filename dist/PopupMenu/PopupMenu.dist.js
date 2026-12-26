@@ -39,7 +39,7 @@ PopupMenu.Trigger = function Trigger({ ariaLabel, children }) {
     return (wp.element.createElement(Button, { className: "comet-popup__trigger", onClick: () => {
             renderProps?.onToggle();
             renderProps?.isOpen && renderProps?.onClose();
-        }, "aria-expanded": renderProps.isOpen, ref: renderProps.ref, "aria-label": ariaLabel, __next40pxDefaultSize: true }, children));
+        }, "aria-expanded": renderProps.isOpen, ref: renderProps.ref, "aria-label": ariaLabel }, children));
 };
 PopupMenu.Content = function Content({ children }) {
     const renderProps = useContext(RenderPropContext);

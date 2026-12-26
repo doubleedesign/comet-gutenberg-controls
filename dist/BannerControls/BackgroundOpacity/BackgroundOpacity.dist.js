@@ -6,7 +6,7 @@ const { RangeControl } = wp.components;const BackgroundOpacity = ({ name, attrib
     const defaultValue = comet?.defaults?.[name.replace('comet/', '')]?.backgroundOpacity
         ?? wp?.data?.select('core/blocks')?.getBlockType(name)?.attributes?.backgroundOpacity?.default
         ?? 0;
-    return (wp.element.createElement(RangeControl, { __next40pxDefaultSize: true, initialPosition: attributes.backgroundOpacity ?? defaultValue, onChange: (value) => setAttributes({ backgroundOpacity: value }), label: "Background opacity", max: 100, min: 0, allowReset: true, resetFallbackValue: defaultValue }));
+    return (wp.element.createElement(RangeControl, { initialPosition: attributes.backgroundOpacity ?? defaultValue, onChange: (value) => setAttributes({ backgroundOpacity: value }), label: "Background opacity", max: 100, min: 0, allowReset: false, resetFallbackValue: defaultValue }));
 };
 
 export { BackgroundOpacity };

@@ -51,7 +51,7 @@ export const GalleryControls = ({ name, attributes, setAttributes }) => {
 				key="imageCrop"
 				checked={attributes.imageCrop}
 				label="Crop images"
-				tooltip="'If enabled, images will scale and be centered in the available space; if disabled they will be cropped to fill the space. This setting does not affect the image when open in the lightbox."
+				tooltip="If enabled, images will scale and be centered in the available space; if disabled they will be cropped to fill the space. This setting does not affect the image when open in the lightbox."
 				onChange={(value) => setAttributes({ imageCrop: value })}
 			/>
 			<ToggleGroup

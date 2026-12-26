@@ -58,6 +58,7 @@
 		"@wordpress/icons": "^21.2.1",
 		"@wordpress/rich-text": "^9.1.1",
 		"@wordpress/server-side-render": "^7.4.1",
+		"@wordpress/ui": "^0.29.1",
 		"eslint": "^9.39.4",
 		"glob": "^14.0.6",
 		"happy-dom": "^21.0.4",

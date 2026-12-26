@@ -1,23 +1,27 @@
-import { Button, Tooltip } from '@wordpress/components';
+import { Popover } from '@wordpress/ui';
+import { Icon, help } from '@wordpress/icons';
+import { useState } from '@wordpress/element';
 
 export const FieldTooltip = ({ tooltip }) => {
+	const [ container, setContainer ] = useState<HTMLSpanElement | null>(null);
+
 	if (!tooltip) {
 		return null;
 	}
 
 	return (
-		<span className="comet-field-tooltip">
-			{/* @ts-expect-error TS2322: Type Element is not assignable to type string */}
-			<Tooltip text={<span style={{ display: 'block', maxWidth: '200px' }}>{tooltip}</span>}>
-				<Button
-					size="small"
-					icon={<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-						<path fillRule="evenodd"
-							clipRule="evenodd"
-							d="M5.5 12a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0ZM12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm.75 4v1.5h-1.5V8h1.5Zm0 8v-5h-1.5v5h1.5Z"
-						/>
-					</svg>}/>
-			</Tooltip>
+		<span className="comet-field-tooltip" ref={ setContainer }>
+			<Popover.Root>
+				<Popover.Trigger openOnHover delay={200} closeDelay={200} aria-label="More information">
+					<Icon icon={help} size={20} />
+				</Popover.Trigger>
+				<Popover.Popup portal={<Popover.Portal container={container} />} role="tooltip">
+					<Popover.Arrow />
+					<Popover.Description>
+						{tooltip}
+					</Popover.Description>
+				</Popover.Popup>
+			</Popover.Root>
 		</span>
 	);
 };

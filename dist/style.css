@@ -1216,11 +1216,40 @@
 }
 
 .comet-field-tooltip {
-  display: contents;
+  position: relative;
+  z-index: 200;
+}
+.comet-field-tooltip button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  cursor: help;
+  display: flex;
+  align-items: center;
 }
 .comet-field-tooltip svg {
   width: 1.25rem;
   height: auto;
+}
+.comet-field-tooltip [role=tooltip] {
+  background: var(--wp-components-color-gray-800, #1e1e1e);
+  color: white;
+  width: max-content;
+  max-width: 200px;
+  text-transform: none;
+  font-weight: var(--font-weight-normal, 400);
+  border-radius: var(--input-border-radius);
+}
+.comet-field-tooltip [role=tooltip] [class$=__arrow] svg path {
+  fill: var(--wp-components-color-gray-800, #1e1e1e);
+}
+.comet-field-tooltip [role=tooltip] [class$=__surface] {
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+.comet-field-tooltip [role=tooltip] [class$=__surface] p {
+  line-height: 1.25 !important;
 }
 
 @layer comet-gutenberg-controls {

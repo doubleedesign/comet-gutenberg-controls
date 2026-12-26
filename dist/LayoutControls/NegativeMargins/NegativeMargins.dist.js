@@ -10,8 +10,8 @@ const { PanelRow, BaseControl, __experimentalUnitControl } = wp.components;const
             "Negative margins ",
             wp.element.createElement(FieldTooltip, { tooltip: 'Bring the elements above or below this block closer to sit on top of the image by the given amount; note that on smaller viewports this may be overridden to ensure the image remains visible' })) },
         wp.element.createElement(PanelRow, null,
-            wp.element.createElement(UnitControl, { label: "Top", __next40pxDefaultSize: true, max: 0, value: attributes.negativeTopMargin, onChange: (value) => setAttributes({ negativeTopMargin: value }), onUnitChange: (unit) => setAttributes({ negativeTopMargin: `${parseFloat(attributes.negativeTopMargin)}${unit}` }) }),
-            wp.element.createElement(UnitControl, { label: "Bottom", __next40pxDefaultSize: true, max: 0, value: attributes.negativeBottomMargin, onChange: (value) => {
+            wp.element.createElement(UnitControl, { label: "Top", max: 0, value: attributes.negativeTopMargin, onChange: (value) => setAttributes({ negativeTopMargin: value }), onUnitChange: (unit) => setAttributes({ negativeTopMargin: `${parseFloat(attributes.negativeTopMargin)}${unit}` }) }),
+            wp.element.createElement(UnitControl, { label: "Bottom", max: 0, value: attributes.negativeBottomMargin, onChange: (value) => {
                     return setAttributes({ negativeBottomMargin: value });
                 }, onUnitChange: (unit) => {
                     return setAttributes({ negativeBottomMargin: `${parseFloat(attributes.negativeBottomMargin)}${unit}` });
