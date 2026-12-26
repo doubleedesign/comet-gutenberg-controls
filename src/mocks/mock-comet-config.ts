@@ -20,11 +20,15 @@ export function mockCometConfig(overrides?: Partial<Config>): Config {
 			{ foreground: 'accent', background: 'dark' },
 		],
 		colourPairOverrides: {},
-		sectionBackgrounds: MOCK_GRADIENTS.reduce((acc, gradient) => {
-			acc[gradient.slug] = gradient.gradient;
+		sectionBackgrounds: {
+			...MOCK_GRADIENTS.reduce((acc, gradient) => {
+				acc[gradient.slug] = gradient.gradient;
 
-			return acc;
-		}, {} as Record<string, string>),
+				return acc;
+			}, {} as Record<string, string>),
+			'dark': 'var(--color-dark)',
+			'light': 'var(--color-light)',
+		},
 		// Component-level defaults
 		defaults: {},
 		ajaxUrl: 'https://example.com/wp-admin/admin-ajax.php',
