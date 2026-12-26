@@ -1,1 +1,1 @@
-{"version":3,"file":"index.dist.js","sources":[],"sourcesContent":[],"names":[],"mappings":""}
+{"version":3,"file":"index.dist.js","sources":["../src/index.tsx"],"sourcesContent":["export { CometBlockControls } from './components/CometBlockControls';"],"names":[],"mappings":"AAAA"}

@@ -51,7 +51,7 @@ export default [
 
 
 // Custom plugin to transform WordPress imports to globals
-// Note: This does not work with @wordpress/icons
+// Note: This does not work with @wordpress/icons or @wordpress/ui
 function wordpressGlobals(options = {}) {
 	const filter = createFilter(options.include || ['**/*.ts', '**/*.tsx'], options.exclude || 'node_modules/**');
 	const wpPackages = {
