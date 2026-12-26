@@ -1,6 +1,6 @@
-import React from "react";
+import React from 'react';
 import { useState, useCallback } from '@wordpress/element';
-import { action } from "storybook/actions";
+import { action } from 'storybook/actions';
 
 /**
  * Decorator that provides handling of the things that the block editor passes into a block control,
@@ -13,13 +13,13 @@ import { action } from "storybook/actions";
  * @param context
  */
 export const withMockBlockContext = (Story, context) => {
-    const { name, ...blockAttrs } = context.args || {};
-    const [attributes, setAttributes] = useState(blockAttrs);
+	const { name, ...blockAttrs } = context.args || {};
+	const [attributes, setAttributes] = useState(blockAttrs);
 
-    const mockSetAttributes = useCallback((newValues: any) => {
-        action('setAttributes')(newValues);
-        setAttributes((prevAttributes: any) => ({ ...prevAttributes, ...newValues }));
-    }, [setAttributes]);
+	const mockSetAttributes = useCallback((newValues: any) => {
+		action('setAttributes')(newValues);
+		setAttributes((prevAttributes: any) => ({ ...prevAttributes, ...newValues }));
+	}, [setAttributes]);
 
 	return (
 		<Story args={{

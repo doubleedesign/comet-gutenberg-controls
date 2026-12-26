@@ -11,7 +11,7 @@ const { SelectControl } = wp.components;const AspectRatio = ({ name, attributes,
     const label = name === 'comet/gallery' ? wp.element.createElement(wp.element.Fragment, null,
         "Aspect ratio",
         wp.element.createElement(FieldTooltip, { tooltip: 'The preferred aspect ratio for the image previews' })) : 'Aspect ratio';
-    return (wp.element.createElement(SelectControl, { label: label, size: '__unstable-large', value: attributes.aspectRatio?.value, options: options, onChange: (newRatio) => setAttributes({ aspectRatio: newRatio }) }));
+    return (wp.element.createElement(SelectControl, { label: label, value: attributes.aspectRatio?.value, options: options, onChange: (newRatio) => setAttributes({ aspectRatio: newRatio }) }));
 };
 function sentence_case(text) {
     return text

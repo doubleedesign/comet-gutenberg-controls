@@ -1,7 +1,6 @@
 import { EditorControlProps } from '../types';
-import { PanelBody, ToggleControl } from '@wordpress/components';
+import { PanelBody } from '@wordpress/components';
 import { ContainerSize } from '../LayoutControls/ContainerSize/ContainerSize';
-import { __experimentalToggleGroupControl, __experimentalToggleGroupControlOption } from '@wordpress/components';
 import { HorizontalAlignment } from '../LayoutControls/HorizontalAlignment/HorizontalAlignment';
 import { VerticalAlignment } from '../LayoutControls/VerticalAlignment/VerticalAlignment';
 import { useCallback, useEffect, useMemo } from '@wordpress/element';
@@ -25,8 +24,6 @@ export function ColumnLayoutControls(props: ColumnLayoutControlsProps) {
 		return null;
 	}
 
-	const ToggleGroupControl = __experimentalToggleGroupControl;
-	const ToggleGroupControlOption = __experimentalToggleGroupControlOption;
 	const { attributes, setAttributes } = props;
 	const columnCount = wp.data.select('core/block-editor').getBlockCount(props.clientId);
 

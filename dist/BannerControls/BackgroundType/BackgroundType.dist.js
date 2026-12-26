@@ -6,7 +6,7 @@ const { SelectControl } = wp.components;const BackgroundType = ({ attributes, se
         { label: 'Content', value: 'content' },
         { label: 'Overlay', value: 'overlay' },
     ];
-    return (wp.element.createElement(SelectControl, { label: "Background type", size: '__unstable-large', value: attributes.backgroundType, options: options, onChange: (newType) => setAttributes({ backgroundType: newType }) }));
+    return (wp.element.createElement(SelectControl, { label: "Background type", value: attributes.backgroundType, options: options, onChange: (newType) => setAttributes({ backgroundType: newType }) }));
 };
 
 export { BackgroundType };

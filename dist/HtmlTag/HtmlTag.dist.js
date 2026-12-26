@@ -16,7 +16,7 @@ const { ExternalLink, SelectControl } = wp.components;const HtmlTag = ({ name, a
             "HTML Element",
             wp.element.createElement(FieldTooltip, { tooltip: 'The HTML tag to use for the block container, or in some cases the main content within' })), help: wp.element.createElement(wp.element.Fragment, null,
             "HTML tags are used to structure content and are important for machine-readability, such as by assistive technologies and search engines.\u00A0",
-            wp.element.createElement(ExternalLink, { href: 'https://developer.mozilla.org/en-US/docs/Web/HTML' }, "Learn more about HTML")), size: '__unstable-large', value: attributes.tagName, options: options, onChange: (value) => setAttributes({ tagName: value }) }));
+            wp.element.createElement(ExternalLink, { href: 'https://developer.mozilla.org/en-US/docs/Web/HTML' }, "Learn more about HTML")), value: attributes.tagName, options: options, onChange: (value) => setAttributes({ tagName: value }) }));
 };
 
 export { HtmlTag };

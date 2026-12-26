@@ -23,8 +23,8 @@
 			background: white;
 
 			svg {
-				width: 1.5rem;
-				height: auto;
+				width: 1.5rem !important;
+				height: auto !important;
 			}
 
 			&[aria-checked="true"] {

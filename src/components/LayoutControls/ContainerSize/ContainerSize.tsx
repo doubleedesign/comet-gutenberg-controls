@@ -27,7 +27,6 @@ const ContainerOnly = ({ attributes, setAttributes }) => {
 					/>
 				</>
 			}
-			size={'__unstable-large'}
 			value={attributes.size}
 			options={CONTAINER_SIZES}
 			onChange={(newSize) => setAttributes({ size: newSize })}
@@ -85,7 +84,6 @@ const ContainerAndInner = ({ attributes, setAttributes }) => {
 						/>
 					</>
 				}
-				size={'__unstable-large'}
 				value={attributes.size}
 				options={options}
 				onChange={updateContainerSize}
@@ -99,7 +97,6 @@ const ContainerAndInner = ({ attributes, setAttributes }) => {
 						/>
 					</>
 				}
-				size={'__unstable-large'}
 				value={attributes.innerSize}
 				options={filteredInnerOptions}
 				onChange={updateinnerSize}

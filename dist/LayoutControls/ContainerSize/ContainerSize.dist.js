@@ -13,7 +13,7 @@ const { useMemo } = wp.element;const { SelectControl } = wp.components;const Con
 const ContainerOnly = ({ attributes, setAttributes }) => {
     return (wp.element.createElement(SelectControl, { label: wp.element.createElement(wp.element.Fragment, null,
             "Container size",
-            wp.element.createElement(FieldTooltip, { tooltip: 'Represents the maximum width of the content area inside the block; may appear to have no effect on smaller viewports' })), size: '__unstable-large', value: attributes.size, options: CONTAINER_SIZES, onChange: (newSize) => setAttributes({ size: newSize }) }));
+            wp.element.createElement(FieldTooltip, { tooltip: 'Represents the maximum width of the content area inside the block; may appear to have no effect on smaller viewports' })), value: attributes.size, options: CONTAINER_SIZES, onChange: (newSize) => setAttributes({ size: newSize }) }));
 };
 const ContainerAndInner = ({ attributes, setAttributes }) => {
     const options = CONTAINER_SIZES;
@@ -47,10 +47,10 @@ const ContainerAndInner = ({ attributes, setAttributes }) => {
     return (wp.element.createElement(wp.element.Fragment, null,
         wp.element.createElement(SelectControl, { label: wp.element.createElement(wp.element.Fragment, null,
                 "Container size",
-                wp.element.createElement(FieldTooltip, { tooltip: 'Represents the maximum width of the content area inside the block; may appear to have no effect on smaller viewports' })), size: '__unstable-large', value: attributes.size, options: options, onChange: updateContainerSize }),
+                wp.element.createElement(FieldTooltip, { tooltip: 'Represents the maximum width of the content area inside the block; may appear to have no effect on smaller viewports' })), value: attributes.size, options: options, onChange: updateContainerSize }),
         wp.element.createElement(SelectControl, { label: wp.element.createElement(wp.element.Fragment, null,
                 "Inner content size",
-                wp.element.createElement(FieldTooltip, { tooltip: 'Optionally override the inner content\'s overall max width; may appear to have no effect on smaller viewports' })), size: '__unstable-large', value: attributes.innerSize, options: filteredInnerOptions, onChange: updateinnerSize })));
+                wp.element.createElement(FieldTooltip, { tooltip: 'Optionally override the inner content\'s overall max width; may appear to have no effect on smaller viewports' })), value: attributes.innerSize, options: filteredInnerOptions, onChange: updateinnerSize })));
 };
 
 export { ContainerSize };

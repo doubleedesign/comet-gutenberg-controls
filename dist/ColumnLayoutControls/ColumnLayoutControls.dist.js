@@ -4,7 +4,7 @@ import { VerticalAlignment } from '../LayoutControls/VerticalAlignment/VerticalA
 import { FieldTooltip } from '../FieldTooltip/FieldTooltip.dist.js';
 import { ToggleGroup } from '../ToggleGroup/ToggleGroup.dist.js';
 
-const { PanelBody } = wp.components;const { __experimentalToggleGroupControl, __experimentalToggleGroupControlOption } = wp.components;const { useCallback, useEffect, useMemo } = wp.element;function ColumnLayoutControls(props) {
+const { PanelBody } = wp.components;const { useCallback, useEffect, useMemo } = wp.element;function ColumnLayoutControls(props) {
     if (props.name !== 'comet/columns') {
         return null;
     }

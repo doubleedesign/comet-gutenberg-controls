@@ -9,6 +9,7 @@
 		cursor: help;
 		display: flex;
 		align-items: center;
+		padding: 0.25rem;
 	}
 
 	svg {
@@ -24,6 +25,7 @@
 		text-transform: none;
 		font-weight: var(--font-weight-normal, 400);
 		border-radius: var(--input-border-radius);
+		transform: translateY(-0.5rem);
 
 		[class$="__arrow"] {
 			svg {

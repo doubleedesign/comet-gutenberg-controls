@@ -41,7 +41,6 @@ export const HtmlTag = ({ name, attributes, setAttributes }: HtmlTagProps) => {
 					Learn more about HTML
 				</ExternalLink>
 			</>}
-			size={'__unstable-large'}
 			value={attributes.tagName}
 			options={options}
 			onChange={(value) => setAttributes({ tagName: value })}

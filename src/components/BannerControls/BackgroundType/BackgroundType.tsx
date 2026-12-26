@@ -20,7 +20,6 @@ export const BackgroundType = ({ attributes, setAttributes }: BackgroundTypeProp
 	return (
 		<SelectControl
 			label="Background type"
-			size={'__unstable-large'}
 			value={attributes.backgroundType}
 			options={options}
 			onChange={(newType) => setAttributes({ backgroundType: newType })}/>

@@ -1,11 +1,18 @@
-const { Button, Tooltip } = wp.components;const FieldTooltip = ({ tooltip }) => {
+import { Popover } from '@wordpress/ui';
+import { Icon, help } from '@wordpress/icons';
+
+const { useState } = wp.element;const FieldTooltip = ({ tooltip }) => {
+    const [container, setContainer] = useState(null);
     if (!tooltip) {
         return null;
     }
-    return (wp.element.createElement("span", { className: "comet-field-tooltip" },
-        wp.element.createElement(Tooltip, { text: wp.element.createElement("span", { style: { display: 'block', maxWidth: '200px' } }, tooltip) },
-            wp.element.createElement(Button, { size: "small", icon: wp.element.createElement("svg", { viewBox: "0 0 24 24", xmlns: "http://www.w3.org/2000/svg" },
-                    wp.element.createElement("path", { fillRule: "evenodd", clipRule: "evenodd", d: "M5.5 12a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0ZM12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm.75 4v1.5h-1.5V8h1.5Zm0 8v-5h-1.5v5h1.5Z" })) }))));
+    return (wp.element.createElement("span", { className: "comet-field-tooltip", ref: setContainer },
+        wp.element.createElement(Popover.Root, null,
+            wp.element.createElement(Popover.Trigger, { openOnHover: true, delay: 200, closeDelay: 200, "aria-label": "More information" },
+                wp.element.createElement(Icon, { icon: help, size: 20 })),
+            wp.element.createElement(Popover.Popup, { portal: wp.element.createElement(Popover.Portal, { container: container }), role: "tooltip" },
+                wp.element.createElement(Popover.Arrow, null),
+                wp.element.createElement(Popover.Description, null, tooltip)))));
 };
 
 export { FieldTooltip };

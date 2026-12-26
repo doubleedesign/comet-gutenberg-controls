@@ -29,7 +29,6 @@ export const AspectRatio = ({ name, attributes, setAttributes }: AspectRatioProp
 	return (
 		<SelectControl
 			label={label}
-			size={'__unstable-large'}
 			value={attributes.aspectRatio?.value}
 			options={options}
 			onChange={(newRatio) => setAttributes({ aspectRatio: newRatio })}
