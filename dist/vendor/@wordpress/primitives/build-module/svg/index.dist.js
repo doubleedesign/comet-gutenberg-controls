@@ -1,4 +1,4 @@
-import clsx from 'clsx';
+import { clsx } from '../../../../clsx/dist/clsx.dist.js';
 import { forwardRef, createElement } from '@wordpress/element';
 import { jsx } from 'react/jsx-runtime';
 

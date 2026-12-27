@@ -4,8 +4,6 @@ import { createFilter } from '@rollup/pluginutils';
 import { glob } from 'glob';
 import * as fs from "node:fs";
 import * as path from "node:path";
-import commonjs from '@rollup/plugin-commonjs';
-import replace from '@rollup/plugin-replace';
 
 export default [
     {
@@ -58,24 +56,16 @@ export default [
             preserveModulesRoot: 'src/components',
         },
 		plugins: [
-			// CommonJS stuff required for some of the dependencies of @wordpress/ui
-			replace({
-				preventAssignment: true,
-				values: { 'process.env.NODE_ENV': JSON.stringify('production') },
-			}),
-			commonjs(),
 			wordpressGlobals(),
 			resolve({ extensions: ['.mjs', '.js', '.json', '.ts', '.tsx'], browser: true }),
 			typescript({ tsconfig: './tsconfig.app.json' }),
 		],
         external: [
-			///^@wordpress\/.+$/,
 			/^@wordpress\/(?!(ui|icons|primitives)(\/|$)).+$/,
             'react',
             'react-dom',
             'react/jsx-runtime',
-            /src\/mocks\/.+/,
-			'clsx'
+            /src\/mocks\/.+/
         ],
 		onwarn(warning, warn) {
 			if (warning.code === 'MODULE_LEVEL_DIRECTIVE' && warning.message.includes('use client')) return;
