@@ -37,8 +37,6 @@ export const GalleryControls = ({ name, attributes, setAttributes }) => {
 		}
 	];
 
-	console.log(attributes);
-
 	return (
 		<PanelBody title="Gallery options" initialOpen={true}>
 			<ToggleSwitch

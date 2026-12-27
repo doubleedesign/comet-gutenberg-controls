@@ -1,4 +1,6 @@
-import { Icon, arrowRight, arrowLeft } from '@wordpress/icons';
+import icon_default from '../../vendor/@wordpress/icons/build-module/icon/index.dist.js';
+import arrow_left_default from '../../vendor/@wordpress/icons/build-module/library/arrow-left.dist.js';
+import arrow_right_default from '../../vendor/@wordpress/icons/build-module/library/arrow-right.dist.js';
 import { ToggleGroup } from '../../ToggleGroup/ToggleGroup.dist.js';
 
 /* global wp */
@@ -16,8 +18,8 @@ const LayoutOrder = ({ attributes, setAttributes }) => {
         return null;
     }
     return (wp.element.createElement(ToggleGroup, { label: "Order", onChange: (value) => setAttributes({ order: value }), value: attributes.order, options: [
-            { label: wp.element.createElement(Icon, { icon: arrowRight }), ariaLabel: 'Left to Right', value: 'row' },
-            { label: wp.element.createElement(Icon, { icon: arrowLeft }), ariaLabel: 'Right to Left', value: 'row-reverse' },
+            { label: wp.element.createElement(icon_default, { icon: arrow_right_default }), ariaLabel: 'Left to Right', value: 'row' },
+            { label: wp.element.createElement(icon_default, { icon: arrow_left_default }), ariaLabel: 'Right to Left', value: 'row-reverse' },
         ] }));
 };
 

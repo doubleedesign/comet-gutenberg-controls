@@ -1,0 +1,15 @@
+import { jsx } from 'react/jsx-runtime';
+import { SVG, Path } from '../../../primitives/build-module/svg/index.dist.js';
+
+// packages/icons/src/library/arrow-left.tsx
+var arrow_left_default = /* @__PURE__ */ jsx(SVG, {
+	xmlns: "http://www.w3.org/2000/svg",
+	viewBox: "0 0 24 24",
+	style: { fill: "none" },
+	stroke: "currentColor",
+	strokeWidth: "1.5",
+	children: /* @__PURE__ */ jsx(Path, { d: "M20 12L5 12M10 7L5 12L10 17" })
+});
+
+export { arrow_left_default as default };
+//# sourceMappingURL=arrow-left.dist.js.map

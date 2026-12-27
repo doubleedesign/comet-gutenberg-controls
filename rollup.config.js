@@ -22,9 +22,32 @@ export default [
             dir: 'dist',
             format: 'es',
             entryFileNames: (chunkInfo) => {
-                // chunkInfo.name is e.g. "src/components/HtmlTag/HtmlTag"
+				if(chunkInfo.name === 'src/index') {
+					return 'index.dist.js';
+				}
+
+				// Handle WordPress packages that aren't block editor globals and thus need to be bundled in
+				if(chunkInfo.name.includes('node_modules') && chunkInfo.name.includes('@wordpress')) {
+					const pathPieces = chunkInfo.name.split('/');
+					// Find the index of @wordpress, and grab the rest from there
+					const shortPath = pathPieces.slice(pathPieces.indexOf('@wordpress')).join('/');
+					return `vendor/${shortPath}.dist.js`;
+				}
+
+				if(chunkInfo.name.includes('node_modules') && chunkInfo.name.includes('clsx')) {
+					const pathPieces = chunkInfo.name.split('/');
+					// Find the index of clsx, and grab the rest from there
+					const shortPath = pathPieces.slice(pathPieces.indexOf('clsx')).join('/');
+					return `vendor/${shortPath}.dist.js`;
+				}
+
+				// chunkInfo.name is e.g. "src/components/HtmlTag/HtmlTag"
                 // Strip "src/components/" to get "HtmlTag/HtmlTag"
-                const name = chunkInfo.name.replace(/^src\/components\//, '')
+                const name = chunkInfo.name
+					.replace(/^src\/components\//, '')
+					.replace(/^src\/controllers\//, 'controllers/')
+					.replace(/^src\/hooks\//, 'hooks/')
+					.replace(/^src\/utils/, 'utils')
 
                 return `${name}.dist.js`;
             },
@@ -35,23 +58,27 @@ export default [
         plugins: [
             wordpressGlobals(),
             resolve({ extensions: ['.ts', '.tsx'], browser: true }),
-            typescript({
-                tsconfig: './tsconfig.app.json',
-            }),
+            typescript({ tsconfig: './tsconfig.app.json' }),
         ],
         external: [
-            /^@wordpress\/.+$/,
+			///^@wordpress\/.+$/,
+			/^@wordpress\/(?!(ui|icons|primitives)(\/|$)).+$/,
             'react',
             'react-dom',
             'react/jsx-runtime',
             /src\/mocks\/.+/,
+			'clsx'
         ],
-    },
+		onwarn(warning, warn) {
+			if (warning.code === 'MODULE_LEVEL_DIRECTIVE' && warning.message.includes('use client')) return;
+			warn(warning);
+		},
+    }
 ];
 
 
 // Custom plugin to transform WordPress imports to globals
-// Note: This does not work with @wordpress/icons or @wordpress/ui
+// Note: This does not work with @wordpress/icons, @wordpress/primitives, or @wordpress/ui
 function wordpressGlobals(options = {}) {
 	const filter = createFilter(options.include || ['**/*.ts', '**/*.tsx'], options.exclude || 'node_modules/**');
 	const wpPackages = {
@@ -64,7 +91,6 @@ function wordpressGlobals(options = {}) {
 		'@wordpress/i18n': 'wp.i18n',
 		'@wordpress/compose': 'wp.compose',
 		'@wordpress/hooks': 'wp.hooks',
-		'@wordpress/server-side-render': 'wp.serverSideRender',
 		'react': 'React',
 		'react-dom': 'ReactDOM'
 	};

@@ -1,5 +1,7 @@
 import { ToggleGroup } from '../../ToggleGroup/ToggleGroup.dist.js';
-import { Icon, arrowRight, arrowDown } from '@wordpress/icons';
+import icon_default from '../../vendor/@wordpress/icons/build-module/icon/index.dist.js';
+import arrow_down_default from '../../vendor/@wordpress/icons/build-module/library/arrow-down.dist.js';
+import arrow_right_default from '../../vendor/@wordpress/icons/build-module/library/arrow-right.dist.js';
 
 /* global wp */
 const LayoutOrientation = ({ attributes, setAttributes }) => {
@@ -11,8 +13,8 @@ const LayoutOrientation = ({ attributes, setAttributes }) => {
         return null;
     }
     return (wp.element.createElement(ToggleGroup, { label: "Orientation", onChange: (value) => setAttributes({ orientation: value }), value: attributes.orientation, options: [
-            { label: wp.element.createElement(Icon, { icon: arrowRight }), ariaLabel: 'Horizontal', value: 'horizontal' },
-            { label: wp.element.createElement(Icon, { icon: arrowDown }), ariaLabel: 'Vertical', value: 'vertical' }
+            { label: wp.element.createElement(icon_default, { icon: arrow_right_default }), ariaLabel: 'Horizontal', value: 'horizontal' },
+            { label: wp.element.createElement(icon_default, { icon: arrow_down_default }), ariaLabel: 'Vertical', value: 'vertical' }
         ] }));
 };
 
