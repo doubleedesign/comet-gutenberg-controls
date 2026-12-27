@@ -3,7 +3,7 @@ import { ColorPairPaletteDropdown, type ColorPairPaletteDropdownProps } from './
 import type { StoryObj, Meta } from '@storybook/react-webpack5';
 import { COLOUR_CONTROL_INNER_COMMON_ARGTYPES } from '../../../mocks/common-story-args';
 import { ColorPair } from '../../../types';
-import { omit } from 'lodash';
+import { omit } from 'lodash-es';
 import { withCometConfig } from '../../../mocks/with-comet-config';
 import { transformColorPairsToPalette } from '../../../utils';
 import { action } from 'storybook/actions';
