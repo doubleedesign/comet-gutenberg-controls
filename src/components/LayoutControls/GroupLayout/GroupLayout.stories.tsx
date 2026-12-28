@@ -13,7 +13,8 @@ const meta: Meta<StoryArgs> = {
 	component: GroupLayout as unknown as ComponentType<StoryArgs>,
 	decorators: [withMockBlockContext],
 	args: {
-		layout: 'list'
+		layout: 'list',
+		withImages: true,
 	},
 	argTypes: {
 		...EDITOR_CONTROL_PROPS_ARGTYPES,
@@ -25,6 +26,10 @@ const meta: Meta<StoryArgs> = {
 				type: { summary: 'string' },
 				defaultValue: { summary: 'list' },
 			},
+		},
+		withImages: {
+			description: 'Whether to display the cards with images where available for the content',
+			control: { type: 'boolean' },
 		}
 	},
 };
