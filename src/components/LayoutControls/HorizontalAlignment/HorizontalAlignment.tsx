@@ -8,10 +8,6 @@ export const HorizontalAlignment = ({ attributes, setAttributes }) => {
 		return null;
 	}
 
-	if (attributes.layout && attributes.layout === 'list') {
-		return null;
-	}
-
 	return (
 		<ToggleGroup
 			label={
